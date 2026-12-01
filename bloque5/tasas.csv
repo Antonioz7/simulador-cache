@@ -1,0 +1,37 @@
+patron,capacidad_B,bloque_B,vias,conjuntos,politica,entrenamiento,evaluacion,aciertos,fallos,tasa_aciertos_pct
+secuencial,64,16,1,4,FIFO,768,768,720,48,93.75
+secuencial,64,16,1,4,LRU,768,768,720,48,93.75
+secuencial,64,16,1,4,Belady/MIN,768,768,720,48,93.75
+secuencial,64,16,1,4,Inspirado en Hawkeye,768,768,720,48,93.75
+reutilizacion,64,16,1,4,FIFO,768,768,766,2,99.739583
+reutilizacion,64,16,1,4,LRU,768,768,766,2,99.739583
+reutilizacion,64,16,1,4,Belady/MIN,768,768,766,2,99.739583
+reutilizacion,64,16,1,4,Inspirado en Hawkeye,768,768,766,2,99.739583
+conflictos,64,16,1,4,FIFO,768,768,0,768,0.0
+conflictos,64,16,1,4,LRU,768,768,0,768,0.0
+conflictos,64,16,1,4,Belady/MIN,768,768,0,768,0.0
+conflictos,64,16,1,4,Inspirado en Hawkeye,768,768,0,768,0.0
+secuencial,64,16,2,2,FIFO,768,768,720,48,93.75
+secuencial,64,16,2,2,LRU,768,768,720,48,93.75
+secuencial,64,16,2,2,Belady/MIN,768,768,720,48,93.75
+secuencial,64,16,2,2,Inspirado en Hawkeye,768,768,720,48,93.75
+reutilizacion,64,16,2,2,FIFO,768,768,766,2,99.739583
+reutilizacion,64,16,2,2,LRU,768,768,766,2,99.739583
+reutilizacion,64,16,2,2,Belady/MIN,768,768,766,2,99.739583
+reutilizacion,64,16,2,2,Inspirado en Hawkeye,768,768,766,2,99.739583
+conflictos,64,16,2,2,FIFO,768,768,0,768,0.0
+conflictos,64,16,2,2,LRU,768,768,0,768,0.0
+conflictos,64,16,2,2,Belady/MIN,768,768,383,385,49.869792
+conflictos,64,16,2,2,Inspirado en Hawkeye,768,768,255,513,33.203125
+secuencial,128,16,2,4,FIFO,768,768,720,48,93.75
+secuencial,128,16,2,4,LRU,768,768,720,48,93.75
+secuencial,128,16,2,4,Belady/MIN,768,768,720,48,93.75
+secuencial,128,16,2,4,Inspirado en Hawkeye,768,768,720,48,93.75
+reutilizacion,128,16,2,4,FIFO,768,768,766,2,99.739583
+reutilizacion,128,16,2,4,LRU,768,768,766,2,99.739583
+reutilizacion,128,16,2,4,Belady/MIN,768,768,766,2,99.739583
+reutilizacion,128,16,2,4,Inspirado en Hawkeye,768,768,766,2,99.739583
+conflictos,128,16,2,4,FIFO,768,768,0,768,0.0
+conflictos,128,16,2,4,LRU,768,768,0,768,0.0
+conflictos,128,16,2,4,Belady/MIN,768,768,383,385,49.869792
+conflictos,128,16,2,4,Inspirado en Hawkeye,768,768,255,513,33.203125
