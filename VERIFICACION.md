@@ -91,3 +91,55 @@ consecutivos desde cero. `reutilizacion` repite los bloques 0, 1, 0.
 ```powershell
 python simulador.py --traza conflictos --longitud 12 --entrenamiento 6 --capacidad 128 --bloque 16 --vias 2
 ```
+
+## Bloque 5. Experimentos
+
+Desde esta carpeta, ejecuta las regresiones y genera la comparación. Para las
+gráficas se usó Matplotlib 3.10.8. Si falta la dependencia, se instala con
+`python -m pip install matplotlib==3.10.8`.
+
+```powershell
+python -B -m unittest discover -v
+python -B experimentos.py
+```
+
+La matriz cruza tres patrones con las tres configuraciones aprobadas y cuatro
+políticas. Se fijaron 1536 accesos por caso para que cada mitad de 768 cubra
+ciclos completos de los patrones y, en el recorrido secuencial, bloques completos.
+Los accesos 1 a 768 entrenan un modelo por caso. Los accesos 769 a 1536
+evalúan las cuatro políticas, cada una desde caché vacía. La tasa usa solo
+esos últimos 768 accesos. Las trazas son deterministas.
+
+Para el patrón de conflictos, el generador adapta las direcciones a la
+geometría de la caché. Con dos vías y 64 B recorre 0, 32 y 64 B. Con dos vías
+y 128 B recorre 0, 64 y 128 B. Ambas secuencias hacen competir tres bloques
+en el conjunto 0. Cada política recibe exactamente los mismos pares de
+dirección y PC dentro de cada caso.
+
+| Patrón y configuración | FIFO | LRU | Belady/MIN | Inspirado en Hawkeye |
+|---|---:|---:|---:|---:|
+| Secuencial, tres configuraciones | 720 | 720 | 720 | 720 |
+| Reutilización, tres configuraciones | 766 | 766 | 766 | 766 |
+| Conflictos, 64 B de una vía | 0 | 0 | 0 | 0 |
+| Conflictos, 64 B o 128 B de dos vías | 0 | 0 | 383 | 255 |
+
+La tabla muestra aciertos sobre 768. En el recorrido secuencial se leyó un
+bloque nuevo cada 16 accesos. En reutilización solo falló la primera lectura
+de cada uno de los dos bloques.
+
+El ejecutor comprueba que ninguna política supere el número de aciertos de
+MIN y que, con una vía, las cuatro produzcan eventos idénticos, incluidas las
+víctimas. Como control de aislamiento, en cada caso sustituye los últimos 384
+accesos por repeticiones del acceso anterior. Comprueba que el entrenamiento
+completo, las etiquetas y las puntuaciones coincidan y que los 384 eventos
+comunes del predictor sean idénticos. Las regresiones del bloque 4 incluyen
+un caso en que cambiar el futuro sí cambia la víctima de MIN de referencia.
+
+La carpeta `bloque5` contiene los siguientes resultados.
+
+| Archivo | Contenido |
+|---|---|
+| `tasas.csv` | 36 corridas con geometría, tamaños de ambos tramos, aciertos, fallos y porcentaje. |
+| `trazas.csv` | Pares de dirección en bytes y PC, en orden, con su configuración y tramo. |
+| `modelos.csv` | Ejemplos de entrenamiento por PC, líneas conservadas y puntuación congelada. Cero ejemplos implica 0,5. |
+| `tasas.png` | Tres gráficas comparativas con una escala común de 0 a 100 %. |
